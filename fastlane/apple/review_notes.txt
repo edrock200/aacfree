@@ -1,9 +1,28 @@
-No account or login is needed. Everything works offline.
+SCREEN RECORDING
+Recorded on a physical [iPhone/iPad model] running iOS [version]: [link to the recording, or "see Attachment"]. It starts at launch and shows first-run setup, building and speaking a sentence, folders, phrases, the keyboard, tools, editing a button in Settings, and making a backup.
+AACFree has no account registration or login (so no account deletion), no user-generated content shared with other people, and no paid content, in-app purchases, subscriptions or ads.
 
-Settings and editing are behind the Settings button in the bottom bar: press and hold it for 2 seconds. No PIN is set by default.
+1. PURPOSE AND AUDIENCE
+AACFree is a free AAC (augmentative and alternative communication) app for autistic and non-verbal people of all ages, children and adults, and for the families, teachers and speech-language pathologists who support them. People who cannot rely on speech tap picture-and-word buttons to build a sentence, and the app speaks it aloud with the device's voice. Unlike costly AAC apps, it is free, works offline, needs no account and keeps all data on the device.
 
-The camera is used to take photos for buttons, to import a board from a picture, and for the optional head or eye pointer (Settings → Access). The microphone records a voice for a button. Both are processed on the device only.
+2. HOW TO USE IT (no login, no sample files needed)
+- First launch: type any name, pick a layout (e.g. "Medium"), tap Next, Next, then "Start talking". Or tap "Skip setup".
+- Talk: tap "I", "want", then the "Food" folder and "pizza". The words appear in the bar at the top; tap Speak. Yes/no/stop/help are always in the row below the bar.
+- The bottom bar opens Keyboard (typing with word prediction), Phrases (ready-made phrases in folders), Home, More, Tools (visual schedule, timer, first/then, choice board, body map, drawing) and Find (shows where a word is).
+- Settings and editing: press and HOLD the Settings button in the bottom bar for 2 seconds. No PIN is set by default. Tabs include Boards & words (edit any button; "Import a board from a picture" rebuilds a board from a screenshot of another AAC app, read on the device), Symbols, Voice, Display, Access (switch scanning; head or eye pointer with the front camera), Backup, Profiles, Lock and Help & tips.
+- Backup: Settings > Backup > Back up now saves a file to the Files app (On My iPhone/iPad > AACFree). "Add a cloud copy" keeps another copy in iCloud Drive or another provider chosen in the system file picker.
+- Camera (button photos, picture import, head/eye pointer) and microphone (a recorded voice for a button) are processed on the device only.
 
-Backups: Settings → Backup → Back up now saves a file to the Files app (On My iPhone or On My iPad → AACFree). "Add a cloud copy" keeps another copy in iCloud Drive.
+3. EXTERNAL SERVICES
+- ARASAAC (api.arasaac.org, static.arasaac.org; Government of Aragon, Spain): only when a grown-up searches online for more pictures, or a picture missing from an imported board is downloaded. No account, identifiers or personal data are sent; this can be turned off in Settings > Lock.
+- Apple's on-device speech synthesis, for speaking.
+- The system file picker and the storage provider the family chooses (e.g. iCloud Drive), only for optional backup and sync files. AACFree has no servers.
+- Bundled open-source libraries that run entirely on the device: Tesseract (text recognition for picture import) and Google MediaPipe Face Landmarker (head/eye pointer). No analytics, advertising, authentication, payment or cloud AI services are used.
 
-AACFree is a communication tool (augmentative and alternative communication), not a medical device.
+4. REGIONS
+The app works the same in all regions, with identical features and content. The interface and vocabulary come in English, Spanish, French and Portuguese, chosen in the app.
+
+5. REGULATION AND THIRD-PARTY MATERIAL
+AACFree is a communication tool, not a medical device: it makes no diagnosis, treatment or health claims. Its pictograms are by Sergio Palao, from ARASAAC (Government of Aragon), licensed under Creative Commons BY-NC-SA 4.0, which allows free non-commercial distribution with credit (https://arasaac.org/terms-of-use). AACFree is free with no purchases or ads, and credits ARASAAC in Settings > Help & tips. The font is Atkinson Hyperlegible (SIL Open Font License). The app's own code is open source; the developer holds its copyright.
+
+Support and user guide: https://aacappfree.com/guide/
