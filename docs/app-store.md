@@ -27,7 +27,7 @@ The iPhone/iPad app is the same web app inside a native shell (Capacitor, `ios/`
 ## 2. Create the app in App Store Connect
 
 <https://appstoreconnect.apple.com> → **Apps → + → New App**:
-- Platform: **iOS**. Name: **AACFree – Talk with pictures** (30 characters max). Primary language: English (U.S.).
+- Platform: **iOS**. Name: **AACFree – Talk with Pictures** (30 characters max). Never put "Free" as a separate word, or any price, in the name, subtitle, promotional text or keywords: Apple reads it as a price (guideline 2.3.7). The one-word brand "AACFree" is fine; the description may say the app is free. Primary language: English (U.S.).
 - Bundle ID: **com.aacappfree.app**. If it isn't in the list, register it first under Certificates, Identifiers & Profiles → Identifiers (no extra capabilities are needed).
 - SKU: `aacfree`. User access: Full access.
 
@@ -62,7 +62,7 @@ With a Mac instead: `npm ci && npm run build && npx cap sync ios && npx cap open
 - **Category:** Primary **Education**; secondary **Medical** is optional. Don't choose the **Kids** category: it requires a parental gate in front of every outside link and forbids sending anything to third parties (the optional ARASAAC picture search would need rework).
 - **Price:** Free, all countries. It must stay free with no in-app purchases or ads: the ARASAAC pictograms are non-commercial (CC BY-NC-SA).
 - **Content rights:** "Yes, it contains third-party content, and I have the rights": ARASAAC pictograms (CC BY-NC-SA 4.0, credited in the app) and the Atkinson Hyperlegible font (SIL OFL).
-- **Age rating questionnaire:** None for every item; no user-generated content shared with others, no web browsing, no messaging. Expected rating **4+**.
+- **Age rating questionnaire:** None for every item; no user-generated content shared with others, no web browsing, no messaging. Under In-App Controls, set **Parental Controls** and **Age Assurance** to **None**: the Settings lock protects settings from accidental taps, but it isn't a parental control in Apple's sense (guideline 2.3.6). Expected rating **4+**.
 - **Medical device:** if asked, AACFree is not a regulated medical device. Use the same statement as Play:
   > AACFree is a communication tool (augmentative and alternative communication). It is not a medical device. It does not diagnose, treat, cure, monitor or prevent any disease or condition, and it makes no medical claims.
 

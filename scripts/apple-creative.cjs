@@ -77,11 +77,11 @@ function page({ width, height, safe, title, sub, iconSize, titleSize, subSize, t
 
 const ASSETS = [
   { file: 'header-21x9.png', width: 3840, height: 1646, safe: { x: 1097, y: 493, w: 1646, h: 661 },
-    title: 'A voice for every word', sub: 'Free AAC. Works offline.', iconSize: 300, titleSize: 118, subSize: 64, tile: 300 },
+    title: 'A voice for every word', sub: 'AAC that works offline.', iconSize: 300, titleSize: 118, subSize: 64, tile: 300 },
   { file: 'search-3x2.png', width: 3840, height: 2560, safe: { x: 836, y: 765, w: 2168, h: 1030 },
-    title: 'Tap pictures.<br>AACFree speaks.', sub: 'Free AAC. Works offline.', iconSize: 420, titleSize: 160, subSize: 80, tile: 360 },
+    title: 'Tap pictures.<br>AACFree speaks.', sub: 'AAC that works offline.', iconSize: 420, titleSize: 160, subSize: 80, tile: 360 },
   { file: 'universal-16x9.png', width: 5244, height: 2950, safe: { x: 1921, y: 660, w: 1402, h: 962 },
-    title: 'A voice for<br>every word', sub: 'Free AAC. Works offline.', iconSize: 300, titleSize: 128, subSize: 62, tile: 400 },
+    title: 'A voice for<br>every word', sub: 'AAC that works offline.', iconSize: 300, titleSize: 128, subSize: 62, tile: 400 },
 ];
 
 (async () => {
