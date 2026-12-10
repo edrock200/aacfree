@@ -2,7 +2,7 @@
 
 <h1 align="center">AACFree</h1>
 <p align="center"><b>A free, open-source AAC app for autistic and non-verbal people and their families.</b><br>
-Web app (installable PWA) · Android APK · Works offline · No ads, no subscriptions, no accounts</p>
+iPhone & iPad (App Store) · Android (Amazon Appstore, APK) · Web app · Works offline · No ads, no subscriptions, no accounts</p>
 
 ---
 
@@ -16,8 +16,10 @@ AACFree is an **augmentative and alternative communication (AAC)** app: tap pict
 
 | Platform | How |
 |---|---|
+| **iPhone & iPad** (iOS/iPadOS 16.4+) | [**AACFree on the App Store**](https://apps.apple.com/app/aacfree-talk-with-pictures/id6836456163). Boards are never wiped, and automatic backups and sync work. |
+| **Fire tablets** | [**AACFree on the Amazon Appstore**](https://www.amazon.com/dp/B0HS63PNNV). |
 | **Android** (7.0+) | Download [**aacfree.apk**](https://github.com/edrock200/aacfree/releases/latest/download/aacfree.apk) (always the newest version; changes are on the [Releases page](https://github.com/edrock200/aacfree/releases)), open it, and allow "install unknown apps". |
-| **Any browser / iPad / iPhone / Chromebook / PC** | Open the web app at **[aacappfree.com/app](https://aacappfree.com/app/)** and choose **Install** / **Add to Home Screen**. No app store needed, and it then works offline. On iPhone/iPad, add it to the Home Screen so Safari keeps its data. |
+| **Any browser / Chromebook / PC** | Open the web app at **[aacappfree.com/app](https://aacappfree.com/app/)** and choose **Install** / **Add to Home Screen**. No app store needed, and it then works offline. On iPhone/iPad, add it to the Home Screen so Safari keeps its data. |
 
 New to AACFree? The [user guide](https://aacappfree.com/guide/) covers installing, first-time setup, [moving from another AAC app](https://aacappfree.com/guide/#moving-from-another-app) and [restoring a backup](https://aacappfree.com/guide/#restoring).
 
