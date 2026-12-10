@@ -29,6 +29,15 @@ describe('App Store listing text', () => {
     }
   });
 
+  it('has no price words in the name, subtitle, promotional text or keywords (Apple guideline 2.3.7)', () => {
+    // "AACFree" is the brand; a separate word such as "free" or "gratis" reads as a price.
+    const price = /(^|[^a-z])(free|gratis|gratuit[ea]?s?|grátis|gratuito)([^a-z]|$)/i;
+    for (const [file, text] of Object.entries(files)) {
+      if (!/\/(name|subtitle|promotional_text|keywords)\.txt$/.test(file)) continue;
+      expect(text.replace(/AACFree/g, ''), file).not.toMatch(price);
+    }
+  });
+
   it('never uses the earlier name or mentions other platforms', () => {
     for (const [file, text] of Object.entries(files)) {
       expect(text, file).not.toMatch(/caleb|android|google play/i);
