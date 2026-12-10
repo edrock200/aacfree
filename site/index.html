@@ -63,6 +63,9 @@
     .install li { margin-bottom: 8px; }
     .install h3 { margin-top: 20px; }
     .install .card { align-self: start; }
+    .install .stack { display: grid; gap: 20px; align-content: start; }
+    .install .badge-line { margin: 4px 0 12px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .install .badge-line img { height: 44px; width: auto; display: block; }
     .quote { font-size: 1.25rem; border-left: 4px solid var(--accent); padding: 4px 0 4px 18px; margin: 0; }
     footer { padding: 30px 0 50px; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--border); margin-top: 30px; }
     @media (max-width: 1080px) {
@@ -175,6 +178,7 @@
         <p>AACFree runs in your browser at <a href="app/"><b>aacappfree.com/app</b></a>. Add it to your home screen once and it opens full screen and <b>works offline</b>, like a normal app, with nothing to download from an app store.</p>
 
         <h3>iPhone or iPad (Safari)</h3>
+        <p class="sub">On iPhone and iPad we recommend the <a href="#ios">App Store app</a> instead. To use the web app:</p>
         <ol>
           <li>Open <a href="app/">aacappfree.com/app</a> in <b>Safari</b>.</li>
           <li>Tap the <b>Share</b> button (the square with an arrow pointing up).</li>
@@ -204,14 +208,24 @@
         </ol>
         <p>Next: the <a href="guide/#quick-start"><b>user guide</b></a> takes you from first setup to your first sentence in five minutes, and explains every feature. Moving from another app? See <a href="guide/#moving-from-another-app">bringing your boards across</a>.</p>
       </div>
+      <div class="stack">
+      <div class="card" id="ios">
+        <h2>iPhone and iPad app</h2>
+        <div class="badge-line"><a href="https://apps.apple.com/app/aacfree-talk-with-pictures/id6836456163" rel="noopener"><img src="badges/app-store.svg" alt="Download AACFree on the App Store" width="132" height="44" /></a></div>
+        <p>Get AACFree from the App Store (iOS and iPadOS 16.4 or newer). In the app, boards are never wiped, automatic backups go to the Files app or iCloud Drive, and it can sync with your other devices. Updates come through the App Store.</p>
+        <p class="sub">Tip: turn on <b>Guided Access</b> (Settings → Accessibility) so AACFree can't be closed by accident. More in the <a href="guide/#ios-app">user guide</a>.</p>
+      </div>
       <div class="card">
-        <h2>Android app (APK)</h2>
+        <h2>Android app</h2>
+        <p><b>Fire tablets:</b> get it from the <a href="https://www.amazon.com/dp/B0HS63PNNV" rel="noopener">Amazon Appstore</a>.</p>
+        <p><b>Other Android phones and tablets (Android 7+):</b></p>
         <ol>
-          <li><a href="download/aacfree.apk">Download the APK</a> on your Android phone or tablet (Android 7+).</li>
+          <li><a href="download/aacfree.apk">Download the APK</a> on your Android phone or tablet.</li>
           <li>Open it and allow “Install unknown apps” when asked.</li>
           <li>Tip: turn on <b>App pinning</b> in Android Settings so AACFree can't be closed by accident.</li>
         </ol>
         <p>To update, install the new APK over the old one. Your boards are kept. More in the <a href="guide/#apk">user guide</a>.</p>
+      </div>
       </div>
     </div>
   </section>
