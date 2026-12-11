@@ -109,7 +109,11 @@ const toggle = (page, label) => page.click(`.setting:has-text("${label}") .switc
   await shot(page.locator('.ob-card'), 'onboarding-welcome');
   await page.click('.ob-actions button:has-text("Next")');
   await page.click('.layout-card:has-text("Full core")');
+  // Tall enough for the whole step, so the pinned Back/Next bar sits in its normal place.
+  await page.setViewportSize({ width: 1180, height: 1100 });
+  await pause(page);
   await shot(page.locator('.ob-card'), 'onboarding-layout');
+  await page.setViewportSize({ width: 1180, height: 820 });
   await page.click('.ob-actions button:has-text("Next")');
   await page.click('.ob-actions button:has-text("Next")');
   await page.click('text=Start talking');

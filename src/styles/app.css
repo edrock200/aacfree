@@ -660,16 +660,21 @@ small { font-size: 0.85em; }
 /* The page itself never scrolls, so keep the setup card (and its Next button) clear of the status bar,
    the iPhone home indicator and the Android navigation bar. */
 .onboarding { height: 100dvh; display: grid; place-items: start center; overflow-y: auto;
-  padding: calc(16px + var(--safe-top)) calc(16px + var(--safe-right)) calc(16px + var(--safe-bottom)) calc(16px + var(--safe-left)); }
+  padding: calc(16px + var(--safe-top)) calc(16px + var(--safe-right)) 0 calc(16px + var(--safe-left)); }
+/* No bottom padding on the scroller: the sticky Back/Next bar below must reach the screen's bottom edge. */
 /* margin-block auto centres the card when it fits, and lets a tall card scroll from its top when it does not. */
 .onboarding > .ob-card { margin-block: auto; }
-.ob-card { width: min(720px, 100%); background: var(--surface); border-radius: 22px; padding: 28px; box-shadow: 0 10px 40px rgba(60,40,10,.12); }
+.ob-card { width: min(720px, 100%); background: var(--surface); border-radius: 22px; padding: 28px; box-shadow: 0 10px 40px rgba(60,40,10,.12); overflow: clip; }
 .ob-card h1 { font-size: 2rem; }
 .ob-logo { width: 84px; height: 84px; margin-bottom: 10px; }
 .ob-dots { display: flex; gap: 6px; margin-bottom: 16px; }
 .ob-dots i { width: 28px; height: 6px; border-radius: 4px; background: var(--border); }
 .ob-dots i.on { background: var(--accent); }
 .ob-actions { display: flex; justify-content: space-between; gap: 10px; margin-top: 20px; }
+/* Back / Next stay visible at the bottom of the screen when a step is taller than the screen
+   (for example the layout step on an iPad in landscape), clear of the home indicator or navigation bar. */
+.ob-card > .ob-actions { position: sticky; bottom: 0; z-index: 2; background: var(--surface);
+  margin: 20px -28px 0; padding: 12px 28px calc(12px + var(--safe-bottom)); box-shadow: 0 -10px 16px -14px rgba(60,40,10,.35); }
 .ob-restore { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--border); text-align: center; }
 .ob-restore .row { align-items: flex-end; flex-wrap: wrap; text-align: start; }
 .ob-tips { padding-left: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; line-height: 1.4; }

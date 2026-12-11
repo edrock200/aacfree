@@ -30,7 +30,7 @@ export function ProfilesPanel() {
               <span className="avatar">{(x.name || '?')[0]?.toUpperCase()}</span>
               <b className="grow">{x.name || 'Unnamed'}</b>
               {x.id === p.id ? <span className="chip">{t('Active')}</span> : <button className="btn small" onClick={() => { switchProfile(x.id); showToast(t('Switched to {v0}', { v0: x.name || 'profile' })); }}>{t('Switch')}</button>}
-              {data.profiles.length > 1 && <button className="btn small danger-outline" onClick={() => setConfirmDel(x.id)}>{t('Delete')}</button>}
+              <button className="btn small danger-outline" onClick={() => setConfirmDel(x.id)}>{t('Delete')}</button>
             </li>
           ))}
         </ul>
@@ -49,6 +49,7 @@ export function ProfilesPanel() {
           footer={<><span className="spacer" /><button className="btn" onClick={() => setConfirmDel(null)}>{t('Cancel')}</button>
             <button className="btn danger" onClick={() => { deleteProfile(confirmDel); setConfirmDel(null); }}>{t('Delete')}</button></>}>
           <p>{t("This removes all of {name}'s boards and phrases. A snapshot is saved first (Backup → Automatic snapshots).", { name: data.profiles.find((x) => x.id === confirmDel)?.name || t('this profile') })}</p>
+          {data.profiles.length === 1 && <p>{t('This is the only profile, so AACFree then starts the first-time setup again, where you can make a new profile or restore a backup.')}</p>}
         </Modal>
       )}
     </>
