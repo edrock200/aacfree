@@ -9,7 +9,8 @@
 # The Apple Team ID is asked once and remembered in .ios-team (git-ignored), or set APPLE_TEAM_ID.
 # Uploading needs App Store Connect access. Either sign in under Xcode → Settings → Accounts, or
 # (more reliable for unattended uploads) use an App Store Connect API key: put AuthKey_<KEY_ID>.p8 in
-# ~/.appstoreconnect/private_keys/ and write the two IDs to .ios-asc (git-ignored):
+# the project's .keys/ folder or ~/.appstoreconnect/private_keys/, and write the two IDs to .ios-asc
+# (both git-ignored):
 #   ASC_KEY_ID=ABC123DEFG
 #   ASC_ISSUER_ID=69a6de7e-....
 # ASC_KEY_ID, ASC_ISSUER_ID and ASC_KEY_PATH can also be set in the environment.
@@ -48,7 +49,9 @@ if [[ -f .ios-asc ]]; then
   ASC_ISSUER_ID=${ASC_ISSUER_ID:-$(sed -n 's/^ASC_ISSUER_ID=//p' .ios-asc)}
 fi
 if [[ -n "${ASC_KEY_ID:-}" && -z "${ASC_KEY_PATH:-}" ]]; then
-  ASC_KEY_PATH="$HOME/.appstoreconnect/private_keys/AuthKey_${ASC_KEY_ID}.p8"
+  # The project's own .keys folder (git-ignored) is checked first: a sandboxed agent can read it.
+  ASC_KEY_PATH=".keys/AuthKey_${ASC_KEY_ID}.p8"
+  [[ -f "$ASC_KEY_PATH" ]] || ASC_KEY_PATH="$HOME/.appstoreconnect/private_keys/AuthKey_${ASC_KEY_ID}.p8"
 fi
 AUTH=(-allowProvisioningUpdates)
 if [[ -n "${ASC_KEY_ID:-}" && -n "${ASC_ISSUER_ID:-}" && -n "${ASC_KEY_PATH:-}" ]]; then
