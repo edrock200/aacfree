@@ -16,7 +16,7 @@ description: Cut a new AACFree release — bump versions, run checks, build the 
    ```
    Look at a few screenshots (home, food board, settings) before shipping.
 3. **AAB for Google Play:** signed CI runs build it (artifact **aacfree-play-bundle**); locally `cd android && ./gradlew bundleRelease` → `android/app/build/outputs/bundle/release/app-release.aab` (see docs/play-store.md).
-   **iOS:** after the release is on `main`, run the **iOS app** workflow with **upload** (needs the App Store Connect secrets; see docs/app-store.md), then submit the build in App Store Connect.
+   **iOS:** after the release is on `main`, on the owner's Mac (Xcode 26+, signed into Xcode → Settings → Accounts): `git pull && npm run ios:release -- <App Store version>`. The App Store version must be higher than the one already live (1.0 at first release), and the same version must be created in App Store Connect (+ Version) before submitting. If `uname` isn't Darwin, use the **iOS app** workflow with **upload** instead (needs the App Store Connect secrets). Then submit the build in App Store Connect (see docs/app-store.md).
 4. **APK:** follow the `build-android` skill. Copy the result to `release/aacfree-latest.apk` (committed so families can download it straight from GitHub).
 5. **Website:** `npm run build:site` builds the landing page (`site/`) plus the web app under `app/` into `dist-site/`. The GitHub Pages workflow (`.github/workflows/pages.yml`) deploys it automatically on pushes to `main`.
 6. Update `CHANGELOG.md` with a `## <version> — <date>` section (it becomes the release notes), commit, and push.
