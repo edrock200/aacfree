@@ -17,3 +17,9 @@ public/vision/wasm
 public/ocr
 .claude/worktrees/
 *.tsbuildinfo
+# iOS builds made on a Mac (scripts/ios-release.sh)
+/build/
+.ios-team
+*.p8
+ios/App/App.xcodeproj/xcuserdata/
+ios/App/App.xcodeproj/project.xcworkspace/xcuserdata/
