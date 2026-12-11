@@ -50,12 +50,13 @@ if [[ -f .ios-asc ]]; then
 fi
 if [[ -n "${ASC_KEY_ID:-}" && -z "${ASC_KEY_PATH:-}" ]]; then
   # The project's own .keys folder (git-ignored) is checked first: a sandboxed agent can read it.
-  ASC_KEY_PATH=".keys/AuthKey_${ASC_KEY_ID}.p8"
+  ASC_KEY_PATH="$PWD/.keys/AuthKey_${ASC_KEY_ID}.p8"
   [[ -f "$ASC_KEY_PATH" ]] || ASC_KEY_PATH="$HOME/.appstoreconnect/private_keys/AuthKey_${ASC_KEY_ID}.p8"
 fi
 AUTH=(-allowProvisioningUpdates)
 if [[ -n "${ASC_KEY_ID:-}" && -n "${ASC_ISSUER_ID:-}" && -n "${ASC_KEY_PATH:-}" ]]; then
   if [[ ! -f "$ASC_KEY_PATH" ]]; then echo "API key file not found: $ASC_KEY_PATH"; exit 1; fi
+  [[ "$ASC_KEY_PATH" = /* ]] || ASC_KEY_PATH="$PWD/$ASC_KEY_PATH"   # xcodebuild needs an absolute path
   AUTH+=(-authenticationKeyPath "$ASC_KEY_PATH" -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID")
   echo "Using App Store Connect API key $ASC_KEY_ID"
 fi
