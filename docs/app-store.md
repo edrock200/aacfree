@@ -42,7 +42,19 @@ The iPhone/iPad app is the same web app inside a native shell (Capacitor, `ios/`
 3. **Actions → iOS app → Run workflow** on `main`, with **upload** ticked. It builds, signs and uploads the version in `package.json`. The build number is the version code plus the run number (0.8.0 run 12 → `800.12`), so every upload is unique.
 4. After 10–30 minutes the build appears in App Store Connect → **TestFlight**.
 
-With a Mac instead: `npm ci && npm run build && npx cap sync ios && npx cap open ios`, choose your team under Signing & Capabilities, then **Product → Archive → Distribute App**.
+### On your own Mac (instead of GitHub)
+
+Once set up (Xcode 26 or newer, Node.js 22+, signed in under **Xcode → Settings → Accounts**), one command in Terminal, in the project folder, builds, signs and uploads to TestFlight:
+
+```bash
+git pull
+npm run ios:release            # version from package.json
+npm run ios:release -- 1.0.1   # or name the App Store version
+```
+
+It asks for your Team ID the first time and remembers it in `.ios-team` (git-ignored). The build number is made unique automatically. `UPLOAD=0 npm run ios:release` only builds and signs (`build/ios/export/App.ipa`). The version must be higher than the version already live on the App Store.
+
+To try the app in a simulator or on a connected iPhone or iPad: `npm run build && npx cap sync ios && npx cap open ios`, choose your team under **Signing & Capabilities**, pick a device and press **⌘R**.
 
 ## 4. Test with TestFlight first
 
