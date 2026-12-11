@@ -1,15 +1,18 @@
 #!/usr/bin/env bash
 # Build AACFree for iPhone and iPad on this Mac, sign it and upload it to App Store Connect
-# (it then appears in TestFlight). Uses the Apple account you are signed into in
-# Xcode → Settings → Accounts, so no API key is needed.
+# (it then appears in TestFlight).
 #
 #   npm run ios:release                 version from package.json
 #   npm run ios:release -- 1.0.1        a specific App Store version
 #   UPLOAD=0 npm run ios:release        build and sign only: the .ipa lands in build/ios/export
 #
 # The Apple Team ID is asked once and remembered in .ios-team (git-ignored), or set APPLE_TEAM_ID.
-# With an App Store Connect API key you can also set ASC_KEY_ID, ASC_ISSUER_ID and ASC_KEY_PATH
-# (path to the .p8 file) instead of relying on the Xcode account.
+# Uploading needs App Store Connect access. Either sign in under Xcode → Settings → Accounts, or
+# (more reliable for unattended uploads) use an App Store Connect API key: put AuthKey_<KEY_ID>.p8 in
+# ~/.appstoreconnect/private_keys/ and write the two IDs to .ios-asc (git-ignored):
+#   ASC_KEY_ID=ABC123DEFG
+#   ASC_ISSUER_ID=69a6de7e-....
+# ASC_KEY_ID, ASC_ISSUER_ID and ASC_KEY_PATH can also be set in the environment.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -40,9 +43,18 @@ echo "→ Building the app…"
 npm run build
 npx cap sync ios
 
+if [[ -f .ios-asc ]]; then
+  ASC_KEY_ID=${ASC_KEY_ID:-$(sed -n 's/^ASC_KEY_ID=//p' .ios-asc)}
+  ASC_ISSUER_ID=${ASC_ISSUER_ID:-$(sed -n 's/^ASC_ISSUER_ID=//p' .ios-asc)}
+fi
+if [[ -n "${ASC_KEY_ID:-}" && -z "${ASC_KEY_PATH:-}" ]]; then
+  ASC_KEY_PATH="$HOME/.appstoreconnect/private_keys/AuthKey_${ASC_KEY_ID}.p8"
+fi
 AUTH=(-allowProvisioningUpdates)
 if [[ -n "${ASC_KEY_ID:-}" && -n "${ASC_ISSUER_ID:-}" && -n "${ASC_KEY_PATH:-}" ]]; then
+  if [[ ! -f "$ASC_KEY_PATH" ]]; then echo "API key file not found: $ASC_KEY_PATH"; exit 1; fi
   AUTH+=(-authenticationKeyPath "$ASC_KEY_PATH" -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID")
+  echo "Using App Store Connect API key $ASC_KEY_ID"
 fi
 
 OUT=build/ios

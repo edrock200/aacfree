@@ -20,6 +20,7 @@ public/ocr
 # iOS builds made on a Mac (scripts/ios-release.sh)
 /build/
 .ios-team
+.ios-asc
 *.p8
 ios/App/App.xcodeproj/xcuserdata/
 ios/App/App.xcodeproj/project.xcworkspace/xcuserdata/
