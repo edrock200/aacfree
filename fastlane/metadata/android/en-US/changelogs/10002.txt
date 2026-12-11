@@ -1,0 +1,1 @@
+Setup: the Back and Next buttons now always stay on screen, also on tablets in landscape. You can now delete the only profile: AACFree saves a snapshot, then starts the first-time setup again.

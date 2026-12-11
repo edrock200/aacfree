@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.2 — 2026-12-11
+- **Back and Next are always on screen during setup.** On a tablet in landscape (for example an iPad), the layout step is taller than the screen and its Back and Next buttons were below the bottom edge. They now stay pinned to the bottom of the screen on every setup step, clear of the home indicator or navigation bar.
+- **The only profile can be deleted.** Settings → Profiles → Delete now works even when there is just one profile. A snapshot is saved first, then AACFree starts the first-time setup again, where you can make a new profile or restore a backup. The symbol library and this device's settings lock are kept, and automatic sync waits until setup is finished.
+
 ## 1.0.1 — 2026-12-11
 - **Setup no longer hides the Next button.** On phones and tablets with a status bar, home indicator or navigation bar along the edge (iPhone, Android, Fire tablets), the first-time setup screen kept its buttons too close to the bottom edge, where the bar could cover part of Next. Setup, pop-up windows and the error screen now stay clear of those bars.
 - Version 1.0.1 across the iPhone/iPad app, the Android app and the web app.

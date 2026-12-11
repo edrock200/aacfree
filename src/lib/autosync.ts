@@ -331,6 +331,9 @@ async function doSync(interactive: boolean, source: SyncSource): Promise<SyncLog
   if (!prefs.enabled || !prefs.target) return null;
   // Saved boards that couldn't be opened: the screen shows a placeholder, which must never reach the family's file.
   if (!useStore.getState().loaded || useStore.getState().loadProblem) return null;
+  // First-time setup is open (for example after the only profile was deleted): its placeholder
+  // profile must not reach the other devices. Sync resumes once setup is finished.
+  if (!useStore.getState().data.onboarded) return null;
   if (!interactive && busyTalking()) { schedule(15_000); return null; }
   const passcode = await getPasscode();
   if (!passcode) { await setStatus({ error: 'Enter the sync passcode again.', lastTry: Date.now() }); return null; }

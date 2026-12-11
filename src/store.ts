@@ -602,20 +602,37 @@ export const useStore = create<Store>((set, get) => ({
   async deleteProfile(id) {
     const { data } = get();
     const removed = data.profiles.find((p) => p.id === id);
-    if (data.profiles.length <= 1 || !removed) return;
+    if (!removed) return;
     const index = data.profiles.indexOf(removed);
     // The safety snapshot holds the data from before the deletion. The screen updates at once,
     // but the deletion is only saved (and the usage log cleared) once the snapshot is stored.
     const snapshot = addSnapshot(data, 'Before deleting a profile');
-    const profiles = data.profiles.filter((p) => p.id !== id);
-    const activeProfileId = data.activeProfileId === id ? profiles[0].id : data.activeProfileId;
-    set({ data: stampChanges(data, { ...data, profiles, activeProfileId }), boardStack: [profiles.find((p) => p.id === activeProfileId)!.rootId], undo: [] });
+    if (data.profiles.length === 1) {
+      // The only profile: start the first-time setup again (new profile, or restore a backup).
+      // The symbol library and this device's settings lock are kept; completeOnboarding replaces
+      // the placeholder profile below.
+      const fresh = buildProfile('', 'medium', removed.settings.language ?? 'en');
+      set({
+        data: stampChanges(data, { ...data, profiles: [fresh], activeProfileId: fresh.id, onboarded: false }),
+        boardStack: [fresh.rootId], message: [], undo: [],
+        unlocked: false, editMode: false, contentEdit: false, screen: 'talk', formsFor: null,
+      });
+    } else {
+      const profiles = data.profiles.filter((p) => p.id !== id);
+      const activeProfileId = data.activeProfileId === id ? profiles[0].id : data.activeProfileId;
+      set({ data: stampChanges(data, { ...data, profiles, activeProfileId }), boardStack: [profiles.find((p) => p.id === activeProfileId)!.rootId], undo: [] });
+    }
     try {
       await snapshot;
     } catch (e) {
       console.error('Snapshot before deleting a profile failed', e);
       const cur = get().data;
-      if (!cur.profiles.some((p) => p.id === id)) {
+      if (!cur.onboarded) {
+        // It was the only profile: put it back and leave the first-time setup.
+        const restored = stampChanges(cur, { ...cur, profiles: [removed], activeProfileId: removed.id, onboarded: true });
+        set({ data: restored, boardStack: [removed.rootId] });
+        persist(restored);
+      } else if (!cur.profiles.some((p) => p.id === id)) {
         const back = [...cur.profiles];
         back.splice(Math.min(index, back.length), 0, removed);
         const restored = stampChanges(cur, { ...cur, profiles: back }); // brought back: not deleted on other devices either

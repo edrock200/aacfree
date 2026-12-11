@@ -1,0 +1,1 @@
+Configuración: los botones Atrás y Siguiente ahora siempre quedan en pantalla, también en tabletas en horizontal. Ahora puedes borrar el único perfil: AACFree guarda una copia y vuelve a empezar la configuración inicial.

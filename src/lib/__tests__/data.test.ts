@@ -658,6 +658,27 @@ describe('store: recent sentences, private mode, profiles', () => {
   });
 });
 
+describe('deleting the only profile', () => {
+  it('snapshots first, then starts the first-time setup again with a placeholder profile', async () => {
+    const d = good();
+    useStore.setState({ data: d, unlocked: true });
+    const only = d.profiles[0];
+    const before = (await listSnapshots()).length;
+    await useStore.getState().deleteProfile(only.id);
+    const st = useStore.getState();
+    expect(st.data.onboarded).toBe(false);
+    expect(st.data.profiles).toHaveLength(1);
+    expect(st.data.profiles[0].id).not.toBe(only.id);
+    expect(st.unlocked).toBe(false);
+    expect((await listSnapshots()).length).toBeGreaterThanOrEqual(Math.min(before + 1, SNAPSHOT_KEEP.action));
+    // Finishing setup replaces the placeholder with the new profile.
+    st.completeOnboarding('Kai', 'medium');
+    const after = useStore.getState().data;
+    expect(after.onboarded).toBe(true);
+    expect(after.profiles.map((p) => p.name)).toEqual(['Kai']);
+  });
+});
+
 describe('deleteProfile when the safety snapshot fails', () => {
   beforeEach(() => { vi.resetModules(); });
   afterEach(() => { vi.doUnmock('../db'); vi.restoreAllMocks(); });
@@ -675,6 +696,23 @@ describe('deleteProfile when the safety snapshot fails', () => {
     store.useStore.setState({ data: d, loaded: true });
     await store.useStore.getState().deleteProfile(extra.id);
     expect(store.useStore.getState().data.profiles.map((p) => p.name)).toEqual(['Sam', 'Extra']);
+    expect(store.useStore.getState().toast).toMatch(/nothing was deleted/);
+  });
+
+  it('keeps the only profile and leaves first-time setup', async () => {
+    vi.doMock('../db', async (orig) => ({
+      ...(await orig<typeof import('../db')>()),
+      addSnapshot: async () => { throw new Error('quota'); },
+    }));
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    const store = await import('../../store');
+    const d = good();
+    store.useStore.setState({ data: d, loaded: true });
+    await store.useStore.getState().deleteProfile(d.profiles[0].id);
+    const data = store.useStore.getState().data;
+    expect(data.onboarded).toBe(true);
+    expect(data.profiles.map((p) => p.name)).toEqual(['Sam']);
+    expect(data.activeProfileId).toBe(d.profiles[0].id);
     expect(store.useStore.getState().toast).toMatch(/nothing was deleted/);
   });
 });

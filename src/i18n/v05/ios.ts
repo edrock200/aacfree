@@ -1,6 +1,7 @@
 /** v0.8 UI strings for the iPhone/iPad app and the new Android app (English source → translation). */
 export const UI: Record<'es' | 'fr' | 'pt', Record<string, string>> = {
   es: {
+    "This is the only profile, so AACFree then starts the first-time setup again, where you can make a new profile or restore a backup.": "Es el único perfil, así que AACFree vuelve a empezar la configuración inicial, donde puedes crear un perfil nuevo o restaurar una copia de seguridad.",
     'AACFree saves backup files in its own folder in the Files app (On My iPad or On My iPhone → AACFree). Deleting the app deletes them too, so also keep a copy in iCloud Drive, Google Drive, OneDrive or Dropbox.': 'AACFree guarda las copias de seguridad en su propia carpeta de la app Archivos (En mi iPad o En mi iPhone → AACFree). Si borras la app, también se borran, así que guarda además una copia en iCloud Drive, Google Drive, OneDrive o Dropbox.',
     'Files app → AACFree': 'App Archivos → AACFree',
     'Stay in the app (iPad and iPhone)': 'Quedarse en la app (iPad y iPhone)',
@@ -11,6 +12,7 @@ export const UI: Record<'es' | 'fr' | 'pt', Record<string, string>> = {
     'Used AACFree on this device before version 0.8? Your boards are still in the older app. Open it, go to Settings → Backup → Save backup file, then tap “I have a backup” here.': '¿Usabas AACFree en este dispositivo antes de la versión 0.8? Tus tableros siguen en la app anterior. Ábrela, ve a Ajustes → Copia de seguridad → Guardar copia de seguridad y luego toca “Tengo una copia de seguridad” aquí.',
   },
   fr: {
+    "This is the only profile, so AACFree then starts the first-time setup again, where you can make a new profile or restore a backup.": "C'est le seul profil : AACFree relance donc la configuration initiale, où tu peux créer un nouveau profil ou restaurer une sauvegarde.",
     'AACFree saves backup files in its own folder in the Files app (On My iPad or On My iPhone → AACFree). Deleting the app deletes them too, so also keep a copy in iCloud Drive, Google Drive, OneDrive or Dropbox.': "AACFree enregistre les sauvegardes dans son propre dossier de l'app Fichiers (Sur mon iPad ou Sur mon iPhone → AACFree). Supprimer l'app les supprime aussi : garde donc une copie dans iCloud Drive, Google Drive, OneDrive ou Dropbox.",
     'Files app → AACFree': 'App Fichiers → AACFree',
     'Stay in the app (iPad and iPhone)': "Rester dans l'app (iPad et iPhone)",
@@ -21,6 +23,7 @@ export const UI: Record<'es' | 'fr' | 'pt', Record<string, string>> = {
     'Used AACFree on this device before version 0.8? Your boards are still in the older app. Open it, go to Settings → Backup → Save backup file, then tap “I have a backup” here.': "Tu utilisais AACFree sur cet appareil avant la version 0.8 ? Tes tableaux sont toujours dans l'ancienne app. Ouvre-la, va dans Paramètres → Sauvegarde → Enregistrer un fichier de sauvegarde, puis touche « J'ai une sauvegarde » ici.",
   },
   pt: {
+    "This is the only profile, so AACFree then starts the first-time setup again, where you can make a new profile or restore a backup.": "Este é o único perfil, então o AACFree recomeça a configuração inicial, onde você pode criar um perfil novo ou restaurar um backup.",
     'AACFree saves backup files in its own folder in the Files app (On My iPad or On My iPhone → AACFree). Deleting the app deletes them too, so also keep a copy in iCloud Drive, Google Drive, OneDrive or Dropbox.': 'O AACFree salva os backups na própria pasta no app Arquivos (No meu iPad ou No meu iPhone → AACFree). Apagar o app também os apaga, então guarde também uma cópia no iCloud Drive, Google Drive, OneDrive ou Dropbox.',
     'Files app → AACFree': 'App Arquivos → AACFree',
     'Stay in the app (iPad and iPhone)': 'Ficar no app (iPad e iPhone)',
