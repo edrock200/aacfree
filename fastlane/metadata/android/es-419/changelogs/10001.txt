@@ -1,0 +1,1 @@
+Corregido: en la primera pantalla de configuración, la barra de navegación podía tapar parte del botón Siguiente. La configuración y las ventanas emergentes ahora respetan los bordes de la pantalla.

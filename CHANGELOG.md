@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1 — 2026-12-11
+- **Setup no longer hides the Next button.** On phones and tablets with a status bar, home indicator or navigation bar along the edge (iPhone, Android, Fire tablets), the first-time setup screen kept its buttons too close to the bottom edge, where the bar could cover part of Next. Setup, pop-up windows and the error screen now stay clear of those bars.
+- Version 1.0.1 across the iPhone/iPad app, the Android app and the web app.
+
 ## 0.8.0 — 2026-11-17
 - **iPhone and iPad app.** AACFree is ready for the App Store, as an app as well as the web app. In the app, boards are never wiped (Safari can clear a website's data after about 7 days without a visit), automatic backups go to the app's folder in the Files app with an optional copy in iCloud Drive, Google Drive, OneDrive or Dropbox, and automatic sync works through one shared file. It isn't in the App Store yet.
 - **The Android app is ready for Google Play**, with a new app id. It installs **next to** an Android app from before 0.8 rather than over it. Move your boards once: in the older app, Settings → Backup → **Save backup file**; then open the new app and tap **I have a backup** on its first screen. The first screen of the new app explains this too. After checking, uninstall the older app.

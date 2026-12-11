@@ -1,0 +1,1 @@
+Fixed: on the first setup screen, the Next button could be partly hidden behind the navigation bar. Setup and pop-up windows now stay clear of the screen edges.
